@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111d2c">
+  <title>The Annual Little Surprise — 2026</title>
+  <style>
+    :root {
+      --navy: #111d2c;
+      --navy2: #1c2c40;
+      --cream: #f5f0e6;
+      --gold: #d8bd83;
+      --muted: #b9c1ca;
+      --ink: #202b38;
+      --paper: #fffdf8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--cream); color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    button { font: inherit; }
+    .hero {
+      min-height: 92vh; display: grid; place-items: center; padding: 56px 20px;
+      color: #fff; text-align: center; position: relative; overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 20%, #34465c 0, transparent 28%),
+        radial-gradient(circle at 85% 75%, #394052 0, transparent 26%),
+        linear-gradient(145deg, #0d1724, #1c2c40 58%, #111d2c);
+    }
+    .hero::before, .hero::after {
+      content: "✦"; position: absolute; color: var(--gold); opacity: .45; font-size: 24px;
+    }
+    .hero::before { top: 15%; left: 12%; }
+    .hero::after { bottom: 18%; right: 13%; font-size: 34px; }
+    .hero-inner { width: min(720px, 100%); position: relative; z-index: 1; }
+    .eyebrow { color: var(--gold); letter-spacing: .24em; font: 11px Arial, sans-serif; }
+    h1 { font-size: clamp(36px, 8vw, 68px); line-height: 1.04; font-weight: 400; margin: 24px 0 16px; }
+    .hero p { color: #d6dce3; line-height: 1.8; font-size: 16px; max-width: 530px; margin: 0 auto 30px; }
+    .gold-button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      border: 0; border-radius: 3px; padding: 15px 25px; background: var(--gold);
+      color: #172333; letter-spacing: .12em; font: 700 11px Arial, sans-serif;
+      cursor: pointer; transition: transform .2s, filter .2s;
+    }
+    .gold-button:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .tiny-note { font: 11px Arial, sans-serif; color: #aeb8c4; margin-top: 18px; }
+    main { width: min(960px, calc(100% - 32px)); margin: 0 auto; padding: 72px 0; }
+    .intro { text-align: center; max-width: 650px; margin: 0 auto 36px; }
+    .section-kicker { color: #8e7445; letter-spacing: .2em; font: 11px Arial, sans-serif; }
+    h2 { font-weight: 400; font-size: clamp(28px, 5vw, 42px); margin: 12px 0; }
+    .intro p { line-height: 1.8; color: #68717b; font-size: 15px; }
+    .video-wrap { display: none; margin: 0 auto 42px; max-width: 720px; }
+    .video-wrap video { width: 100%; border-radius: 8px; background: #0d1724; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      text-align: left; border: 1px solid #e3ddcf; border-radius: 8px; overflow: hidden;
+      background: var(--paper); padding: 0; cursor: pointer; color: inherit;
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+    .card:hover, .card:focus-visible { transform: translateY(-5px); border-color: var(--gold); box-shadow: 0 12px 30px #17233316; outline: none; }
+    .art {
+      min-height: 190px; display: grid; place-items: center; position: relative; overflow: hidden;
+      background: linear-gradient(145deg, #d9d0bd, #f4eee2);
+    }
+    .art::before { content: ""; position: absolute; width: 170px; height: 170px; border: 1px solid #ffffff8a; border-radius: 50%; }
+    .art .emoji { font-family: system-ui, sans-serif; font-size: 76px; filter: drop-shadow(0 10px 8px #0002); z-index: 1; }
+    .art.camera { background: linear-gradient(145deg, #c4c9c5, #e9e4d8); }
+    .art.sketch { background: linear-gradient(145deg, #c7c1b5, #eee7da); }
+    .art.cozy { background: linear-gradient(145deg, #b7c0c1, #e7e4dc); }
+    .card-content { padding: 19px 18px 20px; }
+    .number { color: #9a804f; font: 10px Arial, sans-serif; letter-spacing: .18em; }
+    .card h3 { font-size: 21px; font-weight: 400; margin: 9px 0 5px; }
+    .card p { color: #77808a; font: 12px/1.6 Arial, sans-serif; margin: 0 0 17px; min-height: 38px; }
+    .choose { color: #8c7040; font: 700 10px Arial, sans-serif; letter-spacing: .14em; }
+    .note {
+      margin: 38px auto 0; max-width: 700px; padding: 22px 24px; text-align: center;
+      background: #ebe5d8; border: 1px solid #e1d8c7; border-radius: 7px;
+    }
+    .note strong { display: block; font-size: 17px; font-weight: 400; margin-bottom: 7px; }
+    .note p { margin: 0; color: #69727a; font: 13px/1.7 Arial, sans-serif; }
+    footer { text-align: center; padding: 0 20px 40px; color: #8a8b87; font: 11px Arial, sans-serif; letter-spacing: .08em; }
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 10; padding: 20px;
+      background: #07111dcc; align-items: center; justify-content: center;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal {
+      width: min(440px, 100%); background: var(--paper); border-radius: 9px;
+      padding: 30px 25px; text-align: center; box-shadow: 0 20px 70px #0005;
+      animation: rise .22s ease-out;
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    .modal .symbol { font-size: 42px; }
+    .modal h2 { font-size: 29px; margin: 10px 0; }
+    .modal p { color: #68717b; font: 14px/1.7 Arial, sans-serif; }
+    .modal-actions { display: flex; gap: 10px; justify-content: center; margin-top: 23px; flex-wrap: wrap; }
+    .secondary {
+      background: transparent; border: 1px solid #d6d0c3; padding: 13px 18px;
+      color: #4f5963; border-radius: 3px; cursor: pointer; font: 11px Arial, sans-serif;
+      letter-spacing: .08em;
+    }
+    .modal .gold-button { padding: 14px 18px; }
+    @media (max-width: 700px) {
+      .cards { grid-template-columns: 1fr; gap: 14px; }
+      .card { display: grid; grid-template-columns: 116px 1fr; min-height: 138px; }
+      .art { min-height: 138px; }
+      .art .emoji { font-size: 53px; }
+      .art::before { width: 105px; height: 105px; }
+      .card-content { padding: 15px 14px; }
+      .card p { min-height: 0; margin-bottom: 12px; }
+      main { padding: 58px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">DECEMBER 31 · 2026 EDITION</div>
+      <h1>The Annual<br>Little Surprise</h1>
+      <p>Another year, another little surprise.<br>
+        Ada sesuatu yang ingin aku tunjukkan. Tapi kali ini, kamu yang menentukan.</p>
+      <button class="gold-button" onclick="document.getElementById('choices').scrollIntoView({behavior:'smooth'})">
+        OPEN THE PROJECT <span aria-hidden="true">→</span>
+      </button>
+      <div class="tiny-note">A small tradition, made with care.</div>
+    </div>
+  </header>
+
+  <main id="choices">
+    <section class="intro">
+      <div class="section-kicker">A LITTLE DECISION</div>
+      <h2>Your choice, your way.</h2>
+      <p>Tahun ini aku punya tiga pilihan kecil. Lihat semuanya, lalu pilih satu yang paling kamu suka. Tidak perlu buru-buru.</p>
+    </section>
+
+    <!-- VIDEO OPSIONAL:
+         Kalau sudah punya video, ubah VIDEO_URL di bagian CONFIG di bawah
+         menjadi nama file video (contoh: "opening.mp4") atau URL video langsung.
+    -->
+    <div class="video-wrap" id="videoWrap">
+      <video id="openingVideo" controls playsinline></video>
+    </div>
+
+    <section class="cards" aria-label="Pilihan">
+      <button class="card" onclick="openChoice('keychain')">
+        <div class="art camera"><span class="emoji">📷</span></div>
+        <div class="card-content">
+          <div class="number">OPTION 01</div>
+          <h3>Capture the Moments</h3>
+          <p>Gantungan kunci berbentuk kamera mini.</p>
+          <span class="choose">PILIH INI ↗</span>
+        </div>
+      </button>
+
+      <button class="card" onclick="openChoice('sketchbook')">
+        <div class="art sketch"><span class="emoji">✏️</span></div>
+        <div class="card-content">
+          <div class="number">OPTION 02</div>
+          <h3>Create Your Own World</h3>
+          <p>Sketchbook untuk ide, coretan, dan imajinasi.</p>
+          <span class="choose">PILIH INI ↗</span>
+        </div>
+      </button>
+
+      <button class="card" onclick="openChoice('hoodie')">
+        <div class="art cozy"><span class="emoji">🧥</span></div>
+        <div class="card-content">
+          <div class="number">OPTION 03</div>
+          <h3>Stay Cozy</h3>
+          <p>Jaket selimut yang nyaman untuk menemani hari-hari santai.</p>
+          <span class="choose">PILIH INI ↗</span>
+        </div>
+      </button>
+    </section>
+
+    <aside class="note">
+      <strong>A little reminder</strong>
+      <p>Pilih saja yang paling kamu suka. Tidak perlu merasa sungkan, membalas, atau menyiapkan apa pun. Ini hanya tradisi kecil yang ingin aku lanjutkan. ❤️</p>
+    </aside>
+  </main>
+
+  <footer>MADE WITH CARE · THE ANNUAL LITTLE SURPRISE</footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="symbol" id="modalSymbol">✦</div>
+      <div class="section-kicker">YOUR SELECTION</div>
+      <h2 id="modalTitle">Are you sure?</h2>
+      <p id="modalDescription"></p>
+      <p>Kalau sudah yakin, tekan konfirmasi. Pilihanmu akan dikirim kepadaku supaya bisa aku persiapkan.</p>
+      <div class="modal-actions">
+        <button class="secondary" onclick="closeChoice()">PILIH LAGI</button>
+        <button class="gold-button" onclick="confirmChoice()">CONFIRM CHOICE →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===================== CONFIG =====================
+    // Isi nomor WhatsApp kamu dengan kode negara 62, tanpa + atau spasi.
+    // Contoh: "6281234567890"
+    const WHATSAPP_NUMBER = "GANTI_DENGAN_NOMOR_WA_KAMU";
+
+    // Opsional: isi dengan nama file video (misalnya "opening.mp4")
+    // atau URL video. Kosongkan jika belum ada video.
+    const VIDEO_URL = "";
+
+    // =================== END CONFIG ===================
+    const options = {
+      keychain: {
+        name: "Capture the Moments — gantungan kunci kamera mini",
+        symbol: "📷",
+        description: "Kamu memilih Capture the Moments. Gantungan kunci berbentuk kamera mini."
+      },
+      sketchbook: {
+        name: "Create Your Own World — sketchbook",
+        symbol: "✏️",
+        description: "Kamu memilih Create Your Own World. Sebuah sketchbook untuk ide dan imajinasimu."
+      },
+      hoodie: {
+        name: "Stay Cozy — jaket selimut",
+        symbol: "🧥",
+        description: "Kamu memilih Stay Cozy. Jaket selimut yang nyaman untuk menemani hari-harimu."
+      }
+    };
+    let selected = null;
+
+    const videoWrap = document.getElementById("videoWrap");
+    const video = document.getElementById("openingVideo");
+    if (VIDEO_URL.trim()) {
+      video.src = VIDEO_URL.trim();
+      videoWrap.style.display = "block";
+    }
+
+    function openChoice(id) {
+      selected = options[id];
+      document.getElementById("modalSymbol").textContent = selected.symbol;
+      document.getElementById("modalTitle").textContent = "Pilihan ini?";
+      document.getElementById("modalDescription").textContent = selected.description;
+      document.getElementById("modalBackdrop").classList.add("show");
+    }
+
+    function closeChoice() {
+      document.getElementById("modalBackdrop").classList.remove("show");
+      selected = null;
+    }
+
+    function confirmChoice() {
+      if (!selected) return;
+      if (!WHATSAPP_NUMBER || WHATSAPP_NUMBER.includes("GANTI_")) {
+        alert("Website ini belum dihubungkan ke WhatsApp. Minta pembuatnya mengisi nomor WhatsApp di bagian CONFIG.");
+        return;
+      }
+      const message =
+        "Hai! Aku sudah menentukan pilihanku di The Annual Little Surprise.\n\n" +
+        "Pilihanku: " + selected.name + "\n\n" +
+        "Terima kasih sudah menyiapkan ini. ❤️";
+      const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+      window.location.href = url;
+    }
+
+    document.getElementById("modalBackdrop").addEventListener("click", function(event) {
+      if (event.target === this) closeChoice();
+    });
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape") closeChoice();
+    });
+  </script>
+</body>
+</html>
