@@ -150,7 +150,7 @@
       <h1>The Annual<br>Little Surprise</h1>
       <p>Another year, another little moment.<br>
         Ada beberapa hal kecil yang ingin aku tunjukkan. This time, take your time.</p>
-      <button class="button" onclick="enterProject()">ENTER THE LITTLE WORLD <span aria-hidden="true">→</span></button>
+      <button class="button" onclick="enterProject()">ENTER &amp; PLAY MUSIC <span aria-hidden="true">→</span></button>
       <div class="tiny-note">A small tradition, made with care.</div>
     </div>
   </header>
@@ -248,17 +248,10 @@
 
   <script>
     // ===================== CONFIG =====================
-    // Isi nomor WhatsApp nanti: kode negara 62, tanpa +, spasi, atau angka 0 di depan.
-    const WHATSAPP_NUMBER = "GANTI_DENGAN_NOMOR_WA_KAMU";
-
-    // Tempel ID video YouTube Unlisted setelah video kenangan diunggah.
-    // Contoh URL: https://www.youtube.com/watch?v=AbCd1234 -> ID: AbCd1234
-    const MEMORY_YOUTUBE_ID = "";
-
-    // Tempel ID video YouTube Unlisted untuk video monolog setelah selesai.
+    const WHATSAPP_NUMBER = "6282311664345";
+    const MEMORY_YOUTUBE_ID = "iqHrPNEtZbQ";
     const MONOLOGUE_YOUTUBE_ID = "";
-
-    // Nama file musik yang nanti diletakkan di folder assets, contoh: "site-music.mp3"
+    // Tambahkan nama file MP3 di sini setelah file tersedia di folder assets/.
     const MUSIC_FILE = "";
     // =================== END CONFIG ===================
 
@@ -279,79 +272,103 @@
         description: "Blanket Jacket — for the days when a little extra warmth feels just right."
       }
     };
+
     let selected = null;
-    let musicStarted = false;
     const audio = document.getElementById("siteMusic");
     const musicToggle = document.getElementById("musicToggle");
 
     function addYoutubeVideo(slotId, videoId, title) {
-      if (!videoId.trim()) return;
+      if (!videoId) return;
       const slot = document.getElementById(slotId);
+      if (!slot) return;
+
       const frame = document.createElement("div");
       frame.className = "video-frame";
+
       const iframe = document.createElement("iframe");
-      iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId.trim());
+      iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId);
       iframe.title = title;
+      iframe.loading = "lazy";
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
       iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
       iframe.allowFullscreen = true;
+
       frame.appendChild(iframe);
       slot.replaceWith(frame);
     }
+
     addYoutubeVideo("memoryVideoSlot", MEMORY_YOUTUBE_ID, "Video kenangan");
     addYoutubeVideo("monologueVideoSlot", MONOLOGUE_YOUTUBE_ID, "Video monolog");
 
-    if (MUSIC_FILE.trim()) audio.src = "assets/" + MUSIC_FILE.trim();
+    if (MUSIC_FILE) {
+      audio.src = "assets/" + MUSIC_FILE;
+      musicToggle.style.display = "block";
+    }
 
     function enterProject() {
-      if (MUSIC_FILE.trim() && !musicStarted) {
-        audio.play().then(() => {
-          musicStarted = true;
-          musicToggle.style.display = "block";
-          musicToggle.textContent = "Ⅱ";
-        }).catch(() => {
-          musicToggle.style.display = "block";
+      // Audio baru dimulai setelah interaksi langsung dari pengunjung.
+      if (MUSIC_FILE && audio.paused) {
+        audio.play().catch(function(error) {
+          console.warn("Musik belum dapat diputar:", error);
         });
-      } else if (MUSIC_FILE.trim()) {
-        musicToggle.style.display = "block";
       }
       document.getElementById("memories").scrollIntoView({ behavior: "smooth" });
     }
+
     function toggleMusic() {
-      if (!MUSIC_FILE.trim()) return;
+      if (!MUSIC_FILE) return;
+
       if (audio.paused) {
-        audio.play().then(() => { musicStarted = true; musicToggle.textContent = "Ⅱ"; });
+        audio.play().then(function() {
+          musicToggle.textContent = "Ⅱ";
+        }).catch(function(error) {
+          console.warn("Musik belum dapat diputar:", error);
+        });
       } else {
         audio.pause();
         musicToggle.textContent = "♫";
       }
     }
+
+    audio.addEventListener("play", function() {
+      musicToggle.textContent = "Ⅱ";
+    });
+    audio.addEventListener("pause", function() {
+      musicToggle.textContent = "♫";
+    });
+
     function openChoice(id) {
+      if (!Object.prototype.hasOwnProperty.call(options, id)) return;
       selected = options[id];
       document.getElementById("modalSymbol").textContent = selected.symbol;
       document.getElementById("modalTitle").textContent = "This one?";
       document.getElementById("modalDescription").textContent = selected.description;
       document.getElementById("modalBackdrop").classList.add("show");
     }
+
     function closeChoice() {
       document.getElementById("modalBackdrop").classList.remove("show");
       selected = null;
     }
+
     function confirmChoice() {
       if (!selected) return;
-      if (!WHATSAPP_NUMBER || WHATSAPP_NUMBER.includes("GANTI_")) {
-        alert("Pilihan ini belum bisa dikirim karena nomor penerima belum diatur.");
-        return;
-      }
-      const message = "Hi! I've made my little choice.\n\nMy choice: " + selected.name + "\n\nThank you for this little surprise. 🌻";
-\
-My choice: " + selected.name + "\
-\
-Thank you for this little surprise. 🌻";
-      window.location.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+
+      const message =
+        "Hi! I've made my little choice.\n\n" +
+        "My choice: " + selected.name + "\n\n" +
+        "Thank you for this little surprise. 🌻";
+
+      const whatsappUrl =
+        "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+
+      window.location.href = whatsappUrl;
     }
+
     document.getElementById("modalBackdrop").addEventListener("click", function(event) {
       if (event.target === this) closeChoice();
     });
+
     document.addEventListener("keydown", function(event) {
       if (event.key === "Escape") closeChoice();
     });
