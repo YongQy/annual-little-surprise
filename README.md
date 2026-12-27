@@ -4,18 +4,15 @@ Website statis untuk GitHub Pages.
 
 ## Isi repository
 - `index.html` — halaman utama dan seluruh interaksi.
-- `assets/` — tempat menyimpan file musik MP3 nanti.
+- `assets/background-music.mp3` — musik latar dari audio yang diberikan.
 
-## Pengaturan yang sudah diterapkan
+## Pengaturan
 - Nomor WhatsApp: `6282311664345`.
 - Video Memories menggunakan YouTube ID: `iqHrPNEtZbQ`.
 - Video monolog tetap berupa placeholder sampai videonya tersedia.
-- Musik belum diaktifkan karena file MP3 belum diberikan.
+- Musik latar: `assets/background-music.mp3`.
 
-## Menambahkan musik nanti
-1. Unggah file MP3 milikmu ke folder `assets/` di repository.
-2. Buka `index.html`, cari baris `const MUSIC_FILE = "";`.
-3. Isi tanda kutip dengan nama file MP3 yang persis sama dengan nama file yang diunggah. Contoh format: `const MUSIC_FILE = "nama-file-asli.mp3";`.
-4. Simpan perubahan. Musik mulai setelah pengunjung menekan tombol masuk; tombol kecil musik akan tersedia untuk pause/play.
+Musik mulai setelah pengunjung menekan tombol **ENTER & PLAY MUSIC**. Tombol musik kecil tersedia untuk pause/play. Audio tetap berjalan ketika pengunjung berpindah bagian halaman.
 
-Jangan mengganti nama file atau mengisi konfigurasi dengan nama contoh kecuali file tersebut memang sudah diunggah.
+## Memperbarui website
+Unggah `index.html`, `README.md`, dan folder `assets/` ke root repository GitHub. Pastikan folder `assets` ikut terunggah agar musik dapat dimuat.
