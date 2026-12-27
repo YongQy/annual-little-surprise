@@ -3,265 +3,352 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111d2c">
+  <meta name="theme-color" content="#fff9e9">
   <title>The Annual Little Surprise — 2026</title>
   <style>
     :root {
-      --navy: #111d2c;
-      --navy2: #1c2c40;
-      --cream: #f5f0e6;
-      --gold: #d8bd83;
-      --muted: #b9c1ca;
-      --ink: #202b38;
-      --paper: #fffdf8;
+      --butter: #F8E8A0;
+      --sunflower: #E8C65A;
+      --cream: #FFF9E9;
+      --beige: #D9C9A5;
+      --midnight: #29334D;
+      --muted: #77766e;
+      --paper: #fffdf7;
+      --line: #e9dfc9;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Montserrat", Arial, sans-serif;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
-      margin: 0; background: var(--cream); color: var(--ink);
-      font-family: Georgia, "Times New Roman", serif;
+      margin: 0; background: var(--cream); color: var(--midnight);
+      font-family: var(--serif); overflow-x: hidden;
     }
     button { font: inherit; }
     .hero {
-      min-height: 92vh; display: grid; place-items: center; padding: 56px 20px;
-      color: #fff; text-align: center; position: relative; overflow: hidden;
+      min-height: 100svh; display: grid; place-items: center; padding: 76px 22px 62px;
+      text-align: center; position: relative; overflow: hidden;
       background:
-        radial-gradient(circle at 15% 20%, #34465c 0, transparent 28%),
-        radial-gradient(circle at 85% 75%, #394052 0, transparent 26%),
-        linear-gradient(145deg, #0d1724, #1c2c40 58%, #111d2c);
+        radial-gradient(circle at 12% 18%, #fff5c7 0, transparent 27%),
+        radial-gradient(circle at 88% 82%, #f0d98b 0, transparent 28%),
+        linear-gradient(145deg, #fff9e9, #f8e8a0 58%, #f3df9b);
     }
-    .hero::before, .hero::after {
-      content: "✦"; position: absolute; color: var(--gold); opacity: .45; font-size: 24px;
+    .hero:before, .hero:after {
+      content: ""; position: absolute; border: 1px solid #d8bd8370; border-radius: 50%;
+      width: 310px; height: 310px; pointer-events: none;
     }
-    .hero::before { top: 15%; left: 12%; }
-    .hero::after { bottom: 18%; right: 13%; font-size: 34px; }
+    .hero:before { top: -190px; right: -90px; }
+    .hero:after { bottom: -230px; left: -100px; width: 390px; height: 390px; }
     .hero-inner { width: min(720px, 100%); position: relative; z-index: 1; }
-    .eyebrow { color: var(--gold); letter-spacing: .24em; font: 11px Arial, sans-serif; }
-    h1 { font-size: clamp(36px, 8vw, 68px); line-height: 1.04; font-weight: 400; margin: 24px 0 16px; }
-    .hero p { color: #d6dce3; line-height: 1.8; font-size: 16px; max-width: 530px; margin: 0 auto 30px; }
-    .gold-button {
+    .brand { font: 11px var(--sans); letter-spacing: .24em; color: #92783e; }
+    .symbols { font: 30px system-ui; margin: 22px 0 10px; letter-spacing: .25em; }
+    h1 { font: 400 clamp(48px, 10vw, 82px)/.94 var(--serif); margin: 18px 0 22px; color: var(--midnight); }
+    .hero p { color: #68675e; line-height: 1.9; font-size: 17px; max-width: 530px; margin: 0 auto 30px; }
+    .button {
       display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      border: 0; border-radius: 3px; padding: 15px 25px; background: var(--gold);
-      color: #172333; letter-spacing: .12em; font: 700 11px Arial, sans-serif;
-      cursor: pointer; transition: transform .2s, filter .2s;
+      border: 1px solid var(--midnight); border-radius: 2px; padding: 15px 24px;
+      background: var(--midnight); color: var(--cream); letter-spacing: .12em;
+      font: 700 10px var(--sans); cursor: pointer; transition: .2s;
     }
-    .gold-button:hover { transform: translateY(-2px); filter: brightness(1.06); }
-    .tiny-note { font: 11px Arial, sans-serif; color: #aeb8c4; margin-top: 18px; }
-    main { width: min(960px, calc(100% - 32px)); margin: 0 auto; padding: 72px 0; }
-    .intro { text-align: center; max-width: 650px; margin: 0 auto 36px; }
-    .section-kicker { color: #8e7445; letter-spacing: .2em; font: 11px Arial, sans-serif; }
-    h2 { font-weight: 400; font-size: clamp(28px, 5vw, 42px); margin: 12px 0; }
-    .intro p { line-height: 1.8; color: #68717b; font-size: 15px; }
-    .video-wrap { display: none; margin: 0 auto 42px; max-width: 720px; }
-    .video-wrap video { width: 100%; border-radius: 8px; background: #0d1724; }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px #29334d20; }
+    .tiny-note { font: 10px var(--sans); letter-spacing: .08em; color: #8c8064; margin-top: 17px; }
+    .music-control {
+      position: fixed; z-index: 20; right: 16px; bottom: 16px; width: 46px; height: 46px;
+      border: 1px solid #d9c9a5; border-radius: 50%; background: #fffdf0eF; color: var(--midnight);
+      cursor: pointer; box-shadow: 0 5px 18px #29334d18; display: none;
+    }
+    main { width: min(940px, calc(100% - 36px)); margin: 0 auto; padding: 78px 0 58px; }
+    section { scroll-margin-top: 28px; }
+    .section { margin: 0 auto 88px; }
+    .intro { text-align: center; max-width: 660px; margin: 0 auto 34px; }
+    .kicker { color: #9a8044; letter-spacing: .22em; font: 10px var(--sans); }
+    h2 { font: 400 clamp(34px, 6vw, 48px)/1.08 var(--serif); margin: 13px 0 14px; }
+    .intro p, .body-copy { line-height: 1.85; color: var(--muted); font-size: 16px; }
+    .video-frame {
+      width: min(760px, 100%); margin: 0 auto; aspect-ratio: 16/9; overflow: hidden;
+      background: #e9dfc9; border: 8px solid #fffdf7; box-shadow: 0 14px 36px #29334d12;
+    }
+    .video-frame iframe, .video-frame video { width: 100%; height: 100%; border: 0; display: block; }
+    .media-placeholder {
+      width: min(760px, 100%); aspect-ratio: 16/9; margin: 0 auto; display: grid; place-items: center;
+      text-align: center; padding: 24px; background: linear-gradient(135deg, #f5e8bd, #e9dfc9);
+      border: 1px solid #e5d8b9; color: #7b704f;
+    }
+    .media-placeholder .big { font-size: 34px; margin-bottom: 8px; }
+    .media-placeholder p { font: 11px/1.8 var(--sans); max-width: 390px; margin: 0; }
     .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
     .card {
-      text-align: left; border: 1px solid #e3ddcf; border-radius: 8px; overflow: hidden;
+      text-align: left; border: 1px solid var(--line); border-radius: 5px; overflow: hidden;
       background: var(--paper); padding: 0; cursor: pointer; color: inherit;
-      transition: transform .2s, box-shadow .2s, border-color .2s;
+      transition: transform .22s, box-shadow .22s, border-color .22s;
     }
-    .card:hover, .card:focus-visible { transform: translateY(-5px); border-color: var(--gold); box-shadow: 0 12px 30px #17233316; outline: none; }
-    .art {
-      min-height: 190px; display: grid; place-items: center; position: relative; overflow: hidden;
-      background: linear-gradient(145deg, #d9d0bd, #f4eee2);
+    .card:hover, .card:focus-visible { transform: translateY(-5px); border-color: var(--sunflower); box-shadow: 0 14px 30px #29334d14; outline: none; }
+    .product-art {
+      min-height: 220px; display: grid; place-items: center; position: relative; overflow: hidden;
+      background: linear-gradient(145deg, #f5edda, #e7d9b8);
     }
-    .art::before { content: ""; position: absolute; width: 170px; height: 170px; border: 1px solid #ffffff8a; border-radius: 50%; }
-    .art .emoji { font-family: system-ui, sans-serif; font-size: 76px; filter: drop-shadow(0 10px 8px #0002); z-index: 1; }
-    .art.camera { background: linear-gradient(145deg, #c4c9c5, #e9e4d8); }
-    .art.sketch { background: linear-gradient(145deg, #c7c1b5, #eee7da); }
-    .art.cozy { background: linear-gradient(145deg, #b7c0c1, #e7e4dc); }
-    .card-content { padding: 19px 18px 20px; }
-    .number { color: #9a804f; font: 10px Arial, sans-serif; letter-spacing: .18em; }
-    .card h3 { font-size: 21px; font-weight: 400; margin: 9px 0 5px; }
-    .card p { color: #77808a; font: 12px/1.6 Arial, sans-serif; margin: 0 0 17px; min-height: 38px; }
-    .choose { color: #8c7040; font: 700 10px Arial, sans-serif; letter-spacing: .14em; }
-    .note {
-      margin: 38px auto 0; max-width: 700px; padding: 22px 24px; text-align: center;
-      background: #ebe5d8; border: 1px solid #e1d8c7; border-radius: 7px;
+    .product-art:before { content: ""; position: absolute; width: 160px; height: 160px; border: 1px solid #ffffffa8; border-radius: 50%; }
+    .product-art .emoji { z-index: 1; font: 72px system-ui; filter: drop-shadow(0 10px 8px #0002); }
+    .product-art.camera { background: linear-gradient(145deg, #e8dfc9, #f7efdb); }
+    .product-art.pencils { background: linear-gradient(145deg, #e4d8c1, #f5edda); }
+    .product-art.cozy { background: linear-gradient(145deg, #d8d9ca, #f2ead8); }
+    .card-content { padding: 20px 18px 21px; }
+    .number { color: #9a8044; font: 10px var(--sans); letter-spacing: .18em; }
+    .card h3 { font: 400 25px/1.1 var(--serif); margin: 10px 0 8px; }
+    .card p { color: #77766e; font: 11px/1.7 var(--sans); margin: 0 0 18px; min-height: 40px; }
+    .choose { color: #8d7137; font: 700 9px var(--sans); letter-spacing: .15em; }
+    .gentle-note {
+      margin: 32px auto 0; max-width: 700px; padding: 22px 24px; text-align: center;
+      background: #f5edda; border: 1px solid #e8ddc5;
     }
-    .note strong { display: block; font-size: 17px; font-weight: 400; margin-bottom: 7px; }
-    .note p { margin: 0; color: #69727a; font: 13px/1.7 Arial, sans-serif; }
-    footer { text-align: center; padding: 0 20px 40px; color: #8a8b87; font: 11px Arial, sans-serif; letter-spacing: .08em; }
+    .gentle-note strong { display: block; font: 400 22px var(--serif); margin-bottom: 7px; }
+    .gentle-note p { margin: 0; color: #77766e; font: 11px/1.8 var(--sans); }
+    .message-panel {
+      max-width: 720px; margin: auto; padding: 34px 28px; text-align: center;
+      background: #fffdf7; border: 1px solid var(--line);
+    }
+    .message-panel .moon { font-size: 28px; margin-bottom: 12px; }
+    .message-panel p { color: var(--muted); line-height: 1.9; font-size: 16px; }
+    .divider { width: 54px; height: 1px; background: var(--sunflower); margin: 24px auto; }
+    footer { text-align: center; padding: 10px 20px 42px; color: #93876b; font: 9px var(--sans); letter-spacing: .16em; }
     .modal-backdrop {
-      display: none; position: fixed; inset: 0; z-index: 10; padding: 20px;
-      background: #07111dcc; align-items: center; justify-content: center;
+      display: none; position: fixed; inset: 0; z-index: 30; padding: 20px;
+      background: #182033b8; align-items: center; justify-content: center;
     }
     .modal-backdrop.show { display: flex; }
     .modal {
-      width: min(440px, 100%); background: var(--paper); border-radius: 9px;
-      padding: 30px 25px; text-align: center; box-shadow: 0 20px 70px #0005;
-      animation: rise .22s ease-out;
+      width: min(440px, 100%); background: var(--paper); padding: 32px 25px;
+      text-align: center; box-shadow: 0 20px 70px #0004; animation: rise .22s ease-out;
     }
     @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-    .modal .symbol { font-size: 42px; }
-    .modal h2 { font-size: 29px; margin: 10px 0; }
-    .modal p { color: #68717b; font: 14px/1.7 Arial, sans-serif; }
+    .modal .symbol { font: 40px system-ui; }
+    .modal h2 { font-size: 34px; margin: 10px 0; }
+    .modal p { color: #77766e; font: 12px/1.8 var(--sans); }
     .modal-actions { display: flex; gap: 10px; justify-content: center; margin-top: 23px; flex-wrap: wrap; }
-    .secondary {
-      background: transparent; border: 1px solid #d6d0c3; padding: 13px 18px;
-      color: #4f5963; border-radius: 3px; cursor: pointer; font: 11px Arial, sans-serif;
-      letter-spacing: .08em;
-    }
-    .modal .gold-button { padding: 14px 18px; }
+    .secondary { background: transparent; border: 1px solid #d9c9a5; padding: 14px 18px; color: var(--midnight); cursor: pointer; font: 10px var(--sans); letter-spacing: .08em; }
+    .modal .button { padding: 14px 18px; }
     @media (max-width: 700px) {
-      .cards { grid-template-columns: 1fr; gap: 14px; }
-      .card { display: grid; grid-template-columns: 116px 1fr; min-height: 138px; }
-      .art { min-height: 138px; }
-      .art .emoji { font-size: 53px; }
-      .art::before { width: 105px; height: 105px; }
+      main { padding: 60px 0 38px; }
+      .section { margin-bottom: 68px; }
+      .cards { grid-template-columns: 1fr; gap: 13px; }
+      .card { display: grid; grid-template-columns: 116px 1fr; min-height: 142px; }
+      .product-art { min-height: 142px; }
+      .product-art:before { width: 100px; height: 100px; }
+      .product-art .emoji { font-size: 50px; }
       .card-content { padding: 15px 14px; }
-      .card p { min-height: 0; margin-bottom: 12px; }
-      main { padding: 58px 0; }
+      .card h3 { font-size: 22px; margin: 7px 0 5px; }
+      .card p { min-height: 0; margin-bottom: 11px; }
+      .message-panel { padding: 28px 20px; }
     }
   </style>
 </head>
 <body>
-  <header class="hero">
+  <header class="hero" id="home">
     <div class="hero-inner">
-      <div class="eyebrow">DECEMBER 31 · 2026 EDITION</div>
+      <div class="brand">DECEMBER 31 · 2026 EDITION</div>
+      <div class="symbols" aria-hidden="true">🌻　☾</div>
       <h1>The Annual<br>Little Surprise</h1>
-      <p>Another year, another little surprise.<br>
-        Ada sesuatu yang ingin aku tunjukkan. Tapi kali ini, kamu yang menentukan.</p>
-      <button class="gold-button" onclick="document.getElementById('choices').scrollIntoView({behavior:'smooth'})">
-        OPEN THE PROJECT <span aria-hidden="true">→</span>
-      </button>
+      <p>Another year, another little moment.<br>
+        Ada beberapa hal kecil yang ingin aku tunjukkan. This time, take your time.</p>
+      <button class="button" onclick="enterProject()">ENTER THE LITTLE WORLD <span aria-hidden="true">→</span></button>
       <div class="tiny-note">A small tradition, made with care.</div>
     </div>
   </header>
 
-  <main id="choices">
-    <section class="intro">
-      <div class="section-kicker">A LITTLE DECISION</div>
-      <h2>Your choice, your way.</h2>
-      <p>Tahun ini aku punya tiga pilihan kecil. Lihat semuanya, lalu pilih satu yang paling kamu suka. Tidak perlu buru-buru.</p>
+  <button class="music-control" id="musicToggle" aria-label="Putar atau jeda musik" onclick="toggleMusic()">♫</button>
+  <audio id="siteMusic" loop preload="none"></audio>
+
+  <main>
+    <section class="section" id="memories">
+      <div class="intro">
+        <div class="kicker">A FEW LITTLE MOMENTS</div>
+        <h2>Some things are worth keeping.</h2>
+        <p>Potongan-potongan kecil, suara, tawa, dan hal random yang entah bagaimana jadi kenangan.</p>
+      </div>
+      <div id="memoryVideoSlot" class="media-placeholder">
+        <div><div class="big">✦</div><p>Video kenangan akan muncul di sini.<br>Bagian ini tinggal dihubungkan dengan video YouTube setelah kamu mengunggahnya.</p></div>
+      </div>
     </section>
 
-    <!-- VIDEO OPSIONAL:
-         Kalau sudah punya video, ubah VIDEO_URL di bagian CONFIG di bawah
-         menjadi nama file video (contoh: "opening.mp4") atau URL video langsung.
-    -->
-    <div class="video-wrap" id="videoWrap">
-      <video id="openingVideo" controls playsinline></video>
-    </div>
-
-    <section class="cards" aria-label="Pilihan">
-      <button class="card" onclick="openChoice('keychain')">
-        <div class="art camera"><span class="emoji">📷</span></div>
-        <div class="card-content">
-          <div class="number">OPTION 01</div>
-          <h3>Capture the Moments</h3>
-          <p>Gantungan kunci berbentuk kamera mini.</p>
-          <span class="choose">PILIH INI ↗</span>
-        </div>
-      </button>
-
-      <button class="card" onclick="openChoice('sketchbook')">
-        <div class="art sketch"><span class="emoji">✏️</span></div>
-        <div class="card-content">
-          <div class="number">OPTION 02</div>
-          <h3>Create Your Own World</h3>
-          <p>Sketchbook untuk ide, coretan, dan imajinasi.</p>
-          <span class="choose">PILIH INI ↗</span>
-        </div>
-      </button>
-
-      <button class="card" onclick="openChoice('hoodie')">
-        <div class="art cozy"><span class="emoji">🧥</span></div>
-        <div class="card-content">
-          <div class="number">OPTION 03</div>
-          <h3>Stay Cozy</h3>
-          <p>Jaket selimut yang nyaman untuk menemani hari-hari santai.</p>
-          <span class="choose">PILIH INI ↗</span>
-        </div>
-      </button>
+    <section class="section" id="choices">
+      <div class="intro">
+        <div class="kicker">A LITTLE SOMETHING</div>
+        <h2>A Little Something,<br>Just for You.</h2>
+        <p>Nothing too extravagant, just a little something chosen with you in mind. Three little choices. Pick whichever feels right.</p>
+      </div>
+      <div class="cards" aria-label="Pilihan kecil">
+        <button class="card" onclick="openChoice('camera')">
+          <div class="product-art camera"><span class="emoji">📷</span></div>
+          <div class="card-content">
+            <div class="number">01 — LITTLE MEMORIES</div>
+            <h3>Mini Camera Keychain</h3>
+            <p>For the little moments you don't want to forget.</p>
+            <span class="choose">THIS ONE ↗</span>
+          </div>
+        </button>
+        <button class="card" onclick="openChoice('pencils')">
+          <div class="product-art pencils"><span class="emoji">✏️</span></div>
+          <div class="card-content">
+            <div class="number">02 — LITTLE CREATIONS</div>
+            <h3>Sketching Pencil Set</h3>
+            <p>For the ideas waiting to come to life.</p>
+            <span class="choose">THIS ONE ↗</span>
+          </div>
+        </button>
+        <button class="card" onclick="openChoice('blanket')">
+          <div class="product-art cozy"><span class="emoji">🧥</span></div>
+          <div class="card-content">
+            <div class="number">03 — LITTLE COMFORTS</div>
+            <h3>Blanket Jacket</h3>
+            <p>For the days when a little extra warmth feels just right.</p>
+            <span class="choose">THIS ONE ↗</span>
+          </div>
+        </button>
+      </div>
+      <aside class="gentle-note">
+        <strong>No pressure, just pick what you like.</strong>
+        <p>Ini cuma hal kecil yang ingin aku siapkan. Jadi pilih yang paling kamu suka, tanpa perlu merasa sungkan atau memikirkan harus membalas apa pun. 🌻</p>
+      </aside>
     </section>
 
-    <aside class="note">
-      <strong>A little reminder</strong>
-      <p>Pilih saja yang paling kamu suka. Tidak perlu merasa sungkan, membalas, atau menyiapkan apa pun. Ini hanya tradisi kecil yang ingin aku lanjutkan. ❤️</p>
-    </aside>
+    <section class="section" id="message">
+      <div class="intro">
+        <div class="kicker">BEFORE YOU GO</div>
+        <h2>And one more little thing...</h2>
+        <p>There's just one more thing I'd like to share.</p>
+      </div>
+      <div class="message-panel">
+        <div class="moon" aria-hidden="true">☾</div>
+        <p>Funny how life changes the way people spend their time. There was a time when conversations came so easily. Now, perhaps, we're both a little busier, caught up in things that life has placed in front of us.</p>
+        <p>But I don't think distance or silence always means that a connection has to disappear. Sometimes, all it takes is a little moment to remind us that we can still share stories, laugh at silly things, and catch up with each other.</p>
+        <p>And maybe that's what I hope for this little surprise. Not to bring everything back to how it used to be, but to make room for a few more moments together.</p>
+        <div class="divider"></div>
+        <div id="monologueVideoSlot" class="media-placeholder">
+          <div><div class="big">🌙</div><p>Video monolog akan ditambahkan di sini setelah selesai.<br>For now, this little space is waiting.</p></div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer>MADE WITH CARE · THE ANNUAL LITTLE SURPRISE</footer>
+  <footer>UNTIL THE NEXT LITTLE SURPRISE · MADE WITH CARE 🌻</footer>
 
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
       <div class="symbol" id="modalSymbol">✦</div>
-      <div class="section-kicker">YOUR SELECTION</div>
-      <h2 id="modalTitle">Are you sure?</h2>
+      <div class="kicker">YOUR LITTLE CHOICE</div>
+      <h2 id="modalTitle">This one?</h2>
       <p id="modalDescription"></p>
-      <p>Kalau sudah yakin, tekan konfirmasi. Pilihanmu akan dikirim kepadaku supaya bisa aku persiapkan.</p>
+      <p>Take your time. If this is the one, let's go with it.</p>
       <div class="modal-actions">
-        <button class="secondary" onclick="closeChoice()">PILIH LAGI</button>
-        <button class="gold-button" onclick="confirmChoice()">CONFIRM CHOICE →</button>
+        <button class="secondary" onclick="closeChoice()">CHOOSE AGAIN</button>
+        <button class="button" onclick="confirmChoice()">CONFIRM MY CHOICE →</button>
       </div>
     </div>
   </div>
 
   <script>
     // ===================== CONFIG =====================
-    // Isi nomor WhatsApp kamu dengan kode negara 62, tanpa + atau spasi.
-    // Contoh: "6281234567890"
+    // Isi nomor WhatsApp nanti: kode negara 62, tanpa +, spasi, atau angka 0 di depan.
     const WHATSAPP_NUMBER = "GANTI_DENGAN_NOMOR_WA_KAMU";
 
-    // Opsional: isi dengan nama file video (misalnya "opening.mp4")
-    // atau URL video. Kosongkan jika belum ada video.
-    const VIDEO_URL = "";
+    // Tempel ID video YouTube Unlisted setelah video kenangan diunggah.
+    // Contoh URL: https://www.youtube.com/watch?v=AbCd1234 -> ID: AbCd1234
+    const MEMORY_YOUTUBE_ID = "";
 
+    // Tempel ID video YouTube Unlisted untuk video monolog setelah selesai.
+    const MONOLOGUE_YOUTUBE_ID = "";
+
+    // Nama file musik yang nanti diletakkan di folder assets, contoh: "site-music.mp3"
+    const MUSIC_FILE = "";
     // =================== END CONFIG ===================
+
     const options = {
-      keychain: {
-        name: "Capture the Moments — gantungan kunci kamera mini",
+      camera: {
+        name: "Little Memories — Mini Camera Keychain",
         symbol: "📷",
-        description: "Kamu memilih Capture the Moments. Gantungan kunci berbentuk kamera mini."
+        description: "Mini Camera Keychain — for the little moments you don't want to forget."
       },
-      sketchbook: {
-        name: "Create Your Own World — sketchbook",
+      pencils: {
+        name: "Little Creations — Sketching Pencil Set",
         symbol: "✏️",
-        description: "Kamu memilih Create Your Own World. Sebuah sketchbook untuk ide dan imajinasimu."
+        description: "Sketching Pencil Set — for the ideas waiting to come to life."
       },
-      hoodie: {
-        name: "Stay Cozy — jaket selimut",
+      blanket: {
+        name: "Little Comforts — Blanket Jacket",
         symbol: "🧥",
-        description: "Kamu memilih Stay Cozy. Jaket selimut yang nyaman untuk menemani hari-harimu."
+        description: "Blanket Jacket — for the days when a little extra warmth feels just right."
       }
     };
     let selected = null;
+    let musicStarted = false;
+    const audio = document.getElementById("siteMusic");
+    const musicToggle = document.getElementById("musicToggle");
 
-    const videoWrap = document.getElementById("videoWrap");
-    const video = document.getElementById("openingVideo");
-    if (VIDEO_URL.trim()) {
-      video.src = VIDEO_URL.trim();
-      videoWrap.style.display = "block";
+    function addYoutubeVideo(slotId, videoId, title) {
+      if (!videoId.trim()) return;
+      const slot = document.getElementById(slotId);
+      const frame = document.createElement("div");
+      frame.className = "video-frame";
+      const iframe = document.createElement("iframe");
+      iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId.trim());
+      iframe.title = title;
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      frame.appendChild(iframe);
+      slot.replaceWith(frame);
     }
+    addYoutubeVideo("memoryVideoSlot", MEMORY_YOUTUBE_ID, "Video kenangan");
+    addYoutubeVideo("monologueVideoSlot", MONOLOGUE_YOUTUBE_ID, "Video monolog");
 
+    if (MUSIC_FILE.trim()) audio.src = "assets/" + MUSIC_FILE.trim();
+
+    function enterProject() {
+      if (MUSIC_FILE.trim() && !musicStarted) {
+        audio.play().then(() => {
+          musicStarted = true;
+          musicToggle.style.display = "block";
+          musicToggle.textContent = "Ⅱ";
+        }).catch(() => {
+          musicToggle.style.display = "block";
+        });
+      } else if (MUSIC_FILE.trim()) {
+        musicToggle.style.display = "block";
+      }
+      document.getElementById("memories").scrollIntoView({ behavior: "smooth" });
+    }
+    function toggleMusic() {
+      if (!MUSIC_FILE.trim()) return;
+      if (audio.paused) {
+        audio.play().then(() => { musicStarted = true; musicToggle.textContent = "Ⅱ"; });
+      } else {
+        audio.pause();
+        musicToggle.textContent = "♫";
+      }
+    }
     function openChoice(id) {
       selected = options[id];
       document.getElementById("modalSymbol").textContent = selected.symbol;
-      document.getElementById("modalTitle").textContent = "Pilihan ini?";
+      document.getElementById("modalTitle").textContent = "This one?";
       document.getElementById("modalDescription").textContent = selected.description;
       document.getElementById("modalBackdrop").classList.add("show");
     }
-
     function closeChoice() {
       document.getElementById("modalBackdrop").classList.remove("show");
       selected = null;
     }
-
     function confirmChoice() {
       if (!selected) return;
       if (!WHATSAPP_NUMBER || WHATSAPP_NUMBER.includes("GANTI_")) {
-        alert("Website ini belum dihubungkan ke WhatsApp. Minta pembuatnya mengisi nomor WhatsApp di bagian CONFIG.");
+        alert("Pilihan ini belum bisa dikirim karena nomor penerima belum diatur.");
         return;
       }
-      const message =
-        "Hai! Aku sudah menentukan pilihanku di The Annual Little Surprise.\n\n" +
-        "Pilihanku: " + selected.name + "\n\n" +
-        "Terima kasih sudah menyiapkan ini. ❤️";
-      const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
-      window.location.href = url;
+      const message = "Hi! I've made my little choice.\n\nMy choice: " + selected.name + "\n\nThank you for this little surprise. 🌻";
+\
+My choice: " + selected.name + "\
+\
+Thank you for this little surprise. 🌻";
+      window.location.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
     }
-
     document.getElementById("modalBackdrop").addEventListener("click", function(event) {
       if (event.target === this) closeChoice();
     });
